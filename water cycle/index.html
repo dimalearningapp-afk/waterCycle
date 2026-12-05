@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رحلة قطرة ندى - دورة الماء في الطبيعة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2af598 0%, #009efd 100%);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .droplet {
+            font-size: 4em;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .intro-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .intro-box h2 {
+            color: #d63031;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        .intro-box p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #2d3436;
+        }
+        
+        .stage {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 3px solid #e0e0e0;
+            transition: transform 0.3s ease;
+        }
+        
+        .stage:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .stage-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .stage-icon {
+            font-size: 3em;
+            margin-left: 15px;
+        }
+        
+        .stage h3 {
+            font-size: 1.6em;
+            color: #0984e3;
+        }
+        
+        .stage p {
+            font-size: 1.15em;
+            line-height: 1.8;
+            color: #2d3436;
+        }
+        
+        .quiz-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .quiz-box h4 {
+            color: #6c5ce7;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .quiz-options {
+            margin: 15px 0;
+        }
+        
+        .quiz-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border: 3px solid #6c5ce7;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: right;
+        }
+        
+        .quiz-btn:hover {
+            background: #6c5ce7;
+            color: white;
+            transform: translateX(-5px);
+        }
+        
+        .quiz-btn.correct {
+            background: #00b894;
+            color: white;
+            border-color: #00b894;
+        }
+        
+        .quiz-btn.wrong {
+            background: #ff7675;
+            color: white;
+            border-color: #ff7675;
+        }
+        
+        .result-box {
+            display: none;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        
+        .result-box.show {
+            display: block;
+        }
+        
+        .result-box.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #00b894;
+        }
+        
+        .result-box.wrong {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #ff7675;
+        }
+        
+        .activity-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        
+        .activity-box h3 {
+            color: #d63031;
+            margin-bottom: 20px;
+            font-size: 1.7em;
+        }
+        
+        .activity-option {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-right: 5px solid #e17055;
+        }
+        
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .summary-table th {
+            background: #0984e3;
+            color: white;
+            padding: 15px;
+            font-size: 1.2em;
+        }
+        
+        .summary-table td {
+            padding: 15px;
+            border: 2px solid #dfe6e9;
+            font-size: 1.1em;
+        }
+        
+        .summary-table tr:nth-child(even) {
+            background: #f1f2f6;
+        }
+        
+        .final-message {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .final-message h3 {
+            font-size: 2em;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .final-message p {
+            font-size: 1.2em;
+            color: white;
+            line-height: 1.8;
+        }
+        
+        .score-display {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+            border: 5px solid #00b894;
+        }
+        
+        .score-display h3 {
+            color: #00b894;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .score-number {
+            font-size: 4em;
+            color: #0984e3;
+            font-weight: bold;
+        }
+        
+        .stars {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+        
+        .thinking-question {
+            background: linear-gradient(135deg, #c471f5 0%, #fa71cd 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .thinking-question h4 {
+            color: white;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+        }
+        
+        .thinking-question p {
+            color: white;
+            font-size: 1.2em;
+            line-height: 1.8;
+        }
+        
+        .cycle-animation {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(to bottom, #87ceeb 0%, #98d8e8 50%, #228b22 100%);
+            border-radius: 20px;
+            margin: 30px 0;
+            position: relative;
+            min-height: 400px;
+        }
+        
+        .sun {
+            font-size: 4em;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            animation: rotate 10s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .sea {
+            font-size: 3em;
+            position: absolute;
+            bottom: 20px;
+            right: 50%;
+            transform: translateX(50%);
+        }
+        
+        .cloud {
+            font-size: 3em;
+            position: absolute;
+            top: 100px;
+            right: 30%;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .rain {
+            font-size: 2em;
+            position: absolute;
+            top: 180px;
+            right: 32%;
+            animation: fall 2s ease-in infinite;
+        }
+        
+        @keyframes fall {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(100px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="droplet">💧</div>
+            <h1>رحلة قطرة ندى السحرية</h1>
+            <p style="font-size: 1.3em; margin-top: 10px;">دورة الماء في الطبيعة</p>
+        </div>
+        
+        <div class="content">
+            <!-- المقدمة -->
+            <div class="intro-box">
+                <h2>🎭 مرحباً! أنا قطرة ندى 💙</h2>
+                <p>السلام عليكم يا أحلى طالبات! أنا اسمي <strong>ندى</strong>، وأنا قطرة ماء صغيرة ولطيفة! هل تعرفين؟ أنا أعيش مغامرة رائعة كل يوم! أسافر من البحر إلى السماء، ثم أعود للأرض مرة أخرى... وهذه رحلتي لا تنتهي أبداً!</p>
+                <p style="margin-top: 15px;">تعالي معي في رحلة سحرية نتعلم فيها عن <strong>دورة الماء في الطبيعة</strong>! 🌈</p>
+            </div>
+            
+            <!-- الرسم المتحرك -->
+            <div class="cycle-animation">
+                <div class="sun">☀️</div>
+                <div class="cloud">☁️</div>
+                <div class="rain">💧💧💧</div>
+                <div class="sea">🌊</div>
+                <p style="color: white; font-size: 1.3em; position: absolute; bottom: 80px; right: 50%; transform: translateX(50%); background: rgba(0,0,0,0.5); padding: 10px 20px; border-radius: 10px;">شاهدي رحلتي المستمرة!</p>
+            </div>
+            
+            <!-- المرحلة الأولى: التبخر -->
+            <div class="stage">
+                <div class="stage-header">
+                    <div class="stage-icon">🌊☀️</div>
+                    <div>
+                        <h3>المحطة الأولى: التبخر</h3>
+                        <p style="color: #6c5ce7; font-weight: bold;">(من البحر إلى السماء!)</p>
+                    </div>
+                </div>
+                <p>أنا الآن في البحر مع ملايين الأصدقاء من قطرات الماء... الجو دافئ والشمس الجميلة تشرق علينا!</p>
+                <p style="margin-top: 15px;"><strong>وفجأة... شيء سحري يحدث! ✨</strong></p>
+                <p style="margin-top: 15px;">الشمس الحارة تجعلني أشعر بأنني خفيفة جداً جداً... وأبدأ بالطيران للأعلى! 🎈</p>
+                <p style="margin-top: 15px; background: #ffeaa7; padding: 15px; border-radius: 10px; font-weight: bold;">💡 هذا اسمه <span style="color: #d63031;">التبخر</span> - يعني أنا تحولت من ماء سائل إلى بخار (غاز خفيف لا نراه!)</p>
+                
+                <!-- سؤال 1 -->
+                <div class="quiz-box">
+                    <h4>🤔 سؤال صح أو خطأ:</h4>
+                    <p style="font-size: 1.2em; margin-bottom: 15px;">الشمس هي التي تساعد الماء على التبخر؟</p>
+                    <div class="quiz-options">
+                        <button class="quiz-btn" onclick="checkAnswer(1, true, this)">✅ صح</button>
+                        <button class="quiz-btn" onclick="checkAnswer(1, false, this)">❌ خطأ</button>
+                    </div>
+                    <div class="result-box" id="result1"></div>
+                </div>
+            </div>
+            
+            <!-- المرحلة الثانية: التكثف -->
+            <div class="stage">
+                <div class="stage-header">
+                    <div class="stage-icon">☁️🥶</div>
+                    <div>
+                        <h3>المحطة الثانية: التكثف</h3>
+                        <p style="color: #6c5ce7; font-weight: bold;">(تكوين السحاب في السماء!)</p>
+                    </div>
+                </div>
+                <p>طرت وطرت وطرت... حتى وصلت للسماء الباردة! 🥶</p>
+                <p style="margin-top: 15px;">وفي السماء الباردة، التقيت بملايين القطرات الأخرى... وبدأنا نتجمع مع بعض ونكوّن شيء جميل اسمه <strong>السحاب</strong> (الغيوم البيضاء اللي تشوفينها في السماء!)</p>
+                <p style="margin-top: 15px; background: #74b9ff; padding: 15px; border-radius: 10px; font-weight: bold; color: white;">💡 هذا اسمه <span style="color: #ffeaa7;">التكثف</span> - يعني بخار الماء رجع يصير قطرات ماء صغيرة داخل السحابة.</p>
+                
+                <!-- سؤال 2 -->
+                <div class="quiz-box">
+                    <h4>🎯 سؤال اختيار من متعدد:</h4>
+                    <p style="font-size: 1.2em; margin-bottom: 15px;">السحاب يتكون من:</p>
+                    <div class="quiz-options">
+                        <button class="quiz-btn" onclick="checkAnswer(2, false, this)">أ) قطن أبيض 🧸</button>
+                        <button class="quiz-btn" onclick="checkAnswer(2, true, this)">ب) قطرات ماء صغيرة جداً 💧</button>
+                        <button class="quiz-btn" onclick="checkAnswer(2, false, this)">ج) دخان 💨</button>
+                    </div>
+                    <div class="result-box" id="result2"></div>
+                </div>
+            </div>
+            
+            <!-- المرحلة الثالثة: التساقط -->
+            <div class="stage">
+                <div class="stage-header">
+                    <div class="stage-icon">🌧️❄️</div>
+                    <div>
+                        <h3>المحطة الثالثة: التساقط</h3>
+                        <p style="color: #6c5ce7; font-weight: bold;">(الرجوع للأرض!)</p>
+                    </div>
+                </div>
+                <p>السحابة صارت ثقيلة من كثر القطرات... وأنا مع صديقاتي بدأنا ننزل للأرض!</p>
+                <p style="margin-top: 15px;">أحياناً أنزل على شكل:</p>
+                <ul style="margin: 15px 30px; font-size: 1.15em; line-height: 2;">
+                    <li>☔ <strong>مطر</strong> (قطرات ماء)</li>
+                    <li>❄️ <strong>ثلج</strong> (في الشتاء البارد جداً)</li>
+                    <li>🧊 <strong>برَد</strong> (كرات ثلج صغيرة)</li>
+                </ul>
+                <p style="margin-top: 15px; background: #a29bfe; padding: 15px; border-radius: 10px; font-weight: bold; color: white;">💡 هذا كله اسمه <span style="color: #ffeaa7;">التساقط</span> أو الهطول.</p>
+                
+                <!-- سؤال 3 -->
+                <div class="quiz-box">
+                    <h4>🧩 سؤال الترتيب:</h4>
+                    <p style="font-size: 1.2em; margin-bottom: 15px;">رتبي مراحل دورة الماء بالترتيب الصحيح:</p>
+                    <div class="quiz-options">
+                        <button class="quiz-btn" onclick="checkAnswer(3, false, this)">التكثف ← التساقط ← التبخر</button>
+                        <button class="quiz-btn" onclick="checkAnswer(3, true, this)">التبخر ← التكثف ← التساقط</button>
+                        <button class="quiz-btn" onclick="checkAnswer(3, false, this)">التساقط ← التبخر ← التكثف</button>
+                    </div>
+                    <div class="result-box" id="result3"></div>
+                </div>
+            </div>
+            
+            <!-- المرحلة الرابعة -->
+            <div class="stage">
+                <div class="stage-header">
+                    <div class="stage-icon">🔄🌱</div>
+                    <div>
+                        <h3>المحطة الرابعة: الدورة تستمر!</h3>
+                        <p style="color: #6c5ce7; font-weight: bold;">(الرحلة لا تنتهي أبداً!)</p>
+                    </div>
+                </div>
+                <p>بعد ما أنزل على الأرض، ممكن:</p>
+                <ul style="margin: 15px 30px; font-size: 1.15em; line-height: 2;">
+                    <li>🌱 أروي النباتات الجميلة</li>
+                    <li>🏞️ أملأ الأنهار والبحيرات</li>
+                    <li>🌾 أدخل في التربة</li>
+                    <li>🌊 أو أرجع للبحر مرة ثانية!</li>
+                </ul>
+                <p style="margin-top: 15px; background: #00b894; padding: 20px; border-radius: 10px; font-weight: bold; color: white; font-size: 1.2em; text-align: center;">♾️ وبعدها... الشمس تطلع من جديد، وأنا أطير مرة ثانية! الرحلة مستمرة للأبد! ♾️</p>
+            </div>
+            
+            <!-- جدول الملخص -->
+            <h3 style="color: #0984e3; font-size: 2em; margin: 40px 0 20px 0; text-align: center;">📊 ملخص رحلتي (المراحل الثلاث)</h3>
+            <table class="summary-table">
+                <thead>
+                    <tr>
+                        <th>المرحلة</th>
+                        <th>ماذا يحدث</th>
+                        <th>أين</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1️⃣ التبخر</strong></td>
+                        <td>الماء يتحول لبخار بفعل حرارة الشمس</td>
+                        <td>من البحر/الأنهار للسماء ☀️🌊</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2️⃣ التكثف</strong></td>
+                        <td>البخار يتحول لقطرات ماء ويكوّن السحاب</td>
+                        <td>في السماء الباردة ☁️</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3️⃣ التساقط</strong></td>
+                        <td>الماء ينزل على شكل مطر/ثلج/برد</td>
+                        <td>من السماء للأرض 🌧️❄️</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <!-- النشاط -->
+            <div class="activity-box">
+                <h3>📝 نشاط في الدفتر (وقت الإبداع! 🎨)</h3>
+                <p style="font-size: 1.2em; margin-bottom: 20px;">اختاري واحد من هذه الأنشطة:</p>
+                
+                <div class="activity-option">
+                    <h4 style="color: #0984e3; margin-bottom: 10px;">النشاط الأول: ارسمي رحلتي! 🖍️</h4>
+                    <p>ارسمي صورة جميلة لدورة الماء وفيها:</p>
+                    <ul style="margin: 10px 30px;">
+                        <li>☀️ الشمس</li>
+                        <li>🌊 البحر</li>
+                        <li>☁️ السحاب</li>
+                        <li>🌧️ المطر</li>
+                    </ul>
+                    <p style="margin-top: 10px;">واكتبي تحت كل صورة: التبخر، التكثف، التساقط</p>
+                </div>
+                
+                <div class="activity-option">
+                    <h4 style="color: #0984e3; margin-bottom: 10px;">النشاط الثاني: اكتبي قصتي! ✍️</h4>
+                    <p>اكتبي قصة قصيرة (3-4 جمل) عن رحلة قطرة ماء اسمها... (اختاري اسم حلو!)</p>
+                    <p style="margin-top: 10px; background: #dfe6e9; padding: 15px; border-radius: 10px;"><strong>مثال:</strong> "أنا قطرة اسمي لؤلؤة. كنت في البحر، وطرت للسماء بسبب الشمس. في السماء كونت سحابة بيضاء. ونزلت مطراً على الحديقة!"</p>
+                </div>
+            </div>
+            
+            <!-- النتيجة -->
+            <div class="score-display">
+                <h3>🎯 نتيجتك</h3>
+                <div class="score-number" id="scoreNumber">0/3</div>
+                <div class="stars" id="stars"></div>
+                <p id="scoreMessage" style="font-size: 1.3em; margin-top: 15px; color: #2d3436;"></p>
+            </div>
+            
+            <!-- سؤال التفكير -->
+            <div class="thinking-question">
+                <h4>🔍 سؤال للتفكير والاستكشاف:</h4>
+                <p>يا ترى... لو ما كان في شمس، هل دورة الماء ممكن تحصل؟ ليش؟ 🤔</p>
+                <p style="margin-top: 15px; font-size: 1.1em;">💭 فكري في الإجابة، وناقشيها مع معلمتك أو عائلتك!</p>
+                <button onclick="showThinkingAnswer()" style="margin-top: 20px; padding: 15px 30px; font-size: 1.1em; background: white; color: #c471f5; border: none; border-radius: 10px; cursor: pointer; font-weight: bold;">اضغطي لترى الإجابة 💡</button>
+                <div id="thinkingAnswer" style="display: none; margin-top: 20px; background: white; padding: 20px; border-radius: 10px; color: #2d3436; text-align: right;">
+                    <p style="font-size: 1.1em; line-height: 1.8;"><strong>الجواب:</strong> ❌ لا، ما تقدر تحصل!</p>
+                    <p style="margin-top: 10px; font-size: 1.1em; line-height: 1.8;"><strong>السبب:</strong> لأن الشمس هي المحرك الأساسي لدورة الماء! بدون حرارة الشمس = ما في تبخر. وبدون تبخر = ما في بخار يطلع للسماء. وبدون بخار = ما في سحاب. وبدون سحاب = ما في مطر!</p>
+                    <p style="margin-top: 10px; font-size: 1.2em; font-weight: bold; color: #d63031;">☀️ الشمس هي البطلة الخفية في دورة الماء! ☀️</p>
+                </div>
+            </div>
+            
+            <!-- الرسالة النهائية -->
+            <div class="final-message">
+                <h3>💌 رسالة خاصة لكِ يا بطلة!</h3>
+                <p style="margin-top: 20px;">عزيزتي الطالبة الرائعة، أنتِ اليوم تعلمتِ شيء مهم جداً! دورة الماء تحدث كل يوم حولنا، وبدونها ما كان في حياة على الأرض 🌍💚</p>
+                <p style="margin-top: 15px;">أنا فخورة فيكِ لأنك استمعتِ بتركيز وأجبتِ على الأسئلة... أنتِ ذكية وفضولية، وهذا شيء جميل!</p>
+                <p style="margin-top: 15px; font-size: 1.3em; font-weight: bold;">✨ استمري في السؤال والتعلم، لأن كل سؤال يفتح لك باب جديد للمعرفة! ✨</p>
+                <p style="margin-top: 30px; font-size: 1.4em;">💙 بحبكم يا صغيرات، وأشوفكم في رحلة جديدة! 💙</p>
+                <p style="margin-top: 10px; font-size: 1.5em; font-weight: bold;">- قطرة ندى 💧✨</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let score = 0;
+        let totalQuestions = 3;
+        let answeredQuestions = new Set();
+        
+        function checkAnswer(questionNum, isCorrect, button) {
+            // منع الإجابة مرتين على نفس السؤال
+            if (answeredQuestions.has(questionNum)) {
+                return;
+            }
+            
+            answeredQuestions.add(questionNum);
+            
+            // تعطيل كل الأزرار في هذا السؤال
+            let buttons = button.parentElement.querySelectorAll('.quiz-btn');
+            buttons.forEach(btn => {
+                btn.style.pointerEvents = 'none';
+            });
+            
+            let resultBox = document.getElementById('result' + questionNum);
+            
+            if (isCorrect) {
+                score++;
+                button.classList.add('correct');
+                resultBox.className = 'result-box correct show';
+                resultBox.innerHTML = '🎉 ممتازة! إجابة صحيحة! أنتِ ذكية جداً! ⭐';
+            } else {
+                button.classList.add('wrong');
+                resultBox.className = 'result-box wrong show';
+                
+                if (questionNum === 1) {
+                    resultBox.innerHTML = '💭 حاولي مرة ثانية! فكري: من يسخّن الماء؟ الإجابة الصحيحة: ✅ صح - الشمس بحرارتها تبخر الماء!';
+                } else if (questionNum === 2) {
+                    resultBox.innerHTML = '💭 الإجابة الصحيحة: ب) قطرات ماء صغيرة جداً! السحاب مكون من ملايين القطرات الصغيرة!';
+                } else if (questionNum === 3) {
+                    resultBox.innerHTML = '💭 الإجابة الصحيحة: التبخر ← التكثف ← التساقط. تذكري: أولاً نطير، ثم نتجمع، ثم ننزل!';
+                }
+            }
+            
+            updateScore();
+        }
+        
+        function updateScore() {
+            if (answeredQuestions.size === totalQuestions) {
+                let scoreNumber = document.getElementById('scoreNumber');
+                let stars = document.getElementById('stars');
+                let scoreMessage = document.getElementById('scoreMessage');
+                
+                scoreNumber.textContent = score + '/' + totalQuestions;
+                
+                if (score === 3) {
+                    stars.textContent = '⭐⭐⭐';
+                    scoreMessage.textContent = 'ممتازة! أنتِ عالمة صغيرة! 🌟';
+                    scoreMessage.style.color = '#00b894';
+                } else if (score === 2) {
+                    stars.textContent = '⭐⭐';
+                    scoreMessage.textContent = 'رائعة! تقريباً وصلتِ! 👏';
+                    scoreMessage.style.color = '#fdcb6e';
+                } else {
+                    stars.textContent = '⭐';
+                    scoreMessage.textContent = 'جيدة! ارجعي للشرح مرة ثانية 📚';
+                    scoreMessage.style.color = '#e17055';
+                }
+            }
+        }
+        
+        function showThinkingAnswer() {
+            let answer = document.getElementById('thinkingAnswer');
+            if (answer.style.display === 'none') {
+                answer.style.display = 'block';
+            } else {
+                answer.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
